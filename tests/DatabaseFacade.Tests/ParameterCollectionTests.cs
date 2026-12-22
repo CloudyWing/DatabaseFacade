@@ -32,7 +32,7 @@ namespace CloudyWing.DatabaseFacade.Tests {
 
             collection.Add(parameterName, value);
 
-            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x.ParameterName == parameterName && x.Value == value));
+            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x is not null && x.ParameterName == parameterName && x.Value == value));
         }
 
         [Test]
@@ -43,7 +43,7 @@ namespace CloudyWing.DatabaseFacade.Tests {
 
             collection.Add(parameterName, value, dbType);
 
-            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x.ParameterName == parameterName && x.Value == value && x.DbType == dbType));
+            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x is not null && x.ParameterName == parameterName && x.Value == value && x.DbType == dbType));
         }
 
         [Test]
@@ -55,7 +55,7 @@ namespace CloudyWing.DatabaseFacade.Tests {
 
             collection.Add(parameterName, value, dbType, size);
 
-            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x.ParameterName == parameterName && x.Value == value && x.DbType == dbType && x.Size == size));
+            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x is not null && x.ParameterName == parameterName && x.Value == value && x.DbType == dbType && x.Size == size));
         }
 
         [Test]
@@ -68,7 +68,7 @@ namespace CloudyWing.DatabaseFacade.Tests {
 
             collection.Add(parameterName, value, dbType, precision, scale);
 
-            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x.ParameterName == parameterName && x.Value == value && x.DbType == dbType && x.Precision == precision && x.Scale == scale));
+            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x is not null && x.ParameterName == parameterName && x.Value == value && x.DbType == dbType && x.Precision == precision && x.Scale == scale));
         }
 
         [Test]
@@ -80,7 +80,7 @@ namespace CloudyWing.DatabaseFacade.Tests {
 
             collection.Add(parameterName, value, dbType, direction);
 
-            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x.ParameterName == parameterName && x.Value == value && x.DbType == dbType && x.Direction == direction));
+            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x is not null && x.ParameterName == parameterName && x.Value == value && x.DbType == dbType && x.Direction == direction));
         }
 
         [Test]
@@ -92,7 +92,7 @@ namespace CloudyWing.DatabaseFacade.Tests {
 
             collection.Add(parameter);
 
-            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x.ParameterName == parameter.ParameterName && x.Value == parameter.Value));
+            Assert.That(collection, Has.Some.Matches<ParameterMetadata>(x => x is not null && x.ParameterName == parameter.ParameterName && x.Value == parameter.Value));
         }
 
         [Test]
